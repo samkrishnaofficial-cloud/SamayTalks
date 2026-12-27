@@ -11,6 +11,7 @@ const CITIES = {
   'Kolkata, West Bengal': { lat: 22.5726, lon: 88.3639 }
 };
 
+// Traditional Day Choghadiya order by JS getDay() (0=Sun ... 6=Sat)
 const DAY_CHOGHADIYA = {
   0: ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog', 'Udveg'],
   1: ['Amrit', 'Kaal', 'Shubh', 'Rog', 'Udveg', 'Char', 'Labh', 'Amrit'],
@@ -21,6 +22,7 @@ const DAY_CHOGHADIYA = {
   6: ['Kaal', 'Shubh', 'Rog', 'Udveg', 'Char', 'Labh', 'Amrit', 'Kaal']
 };
 
+// Traditional Night Choghadiya order by JS getDay() (0=Sun ... 6=Sat)
 const NIGHT_CHOGHADIYA = {
   0: ['Shubh', 'Amrit', 'Char', 'Rog', 'Kaal', 'Labh', 'Udveg', 'Shubh'],
   1: ['Char', 'Rog', 'Kaal', 'Labh', 'Udveg', 'Shubh', 'Amrit', 'Char'],
@@ -124,28 +126,45 @@ export default function handler(req, res) {
   const abhijitEnd = Math.round(midDay + abhijitHalf);
 
   const slots = [];
+  // 8 Day slots
   for (let i = 0; i < 8; i++) {
     const start = Math.round(sunrise + i * dayPart);
     const end = Math.round(sunrise + (i + 1) * dayPart);
     const label = DAY_CHOGHADIYA[dow][i];
     const meta = CHOGHADIYA_META[label] || CHOGHADIYA_META.Udveg;
-    slots.push(i === rahuIdx ? {
-      start, end, label: 'Rahu Kaal', range: `${fmtTime(start)} – ${fmtTime(end)}`,
-      level: 'avoid', title: 'Rahu Kaal · Hold Karo',
-      advice: 'Naya deal, signing ya serious argument is slot mein avoid karna smart rahega.'
-    } : {
-      start, end, label, range: `${fmtTime(start)} – ${fmtTime(end)}`,
-      level: meta.level, title: `Day ${label} · ${meta.title.split('·')[1].trim()}`, advice: meta.advice
-    });
+    if (i === rahuIdx) {
+      slots.push({
+        start, end,
+        label: 'Rahu Kaal',
+        range: `${fmtTime(start)} – ${fmtTime(end)}`,
+        level: 'avoid',
+        title: 'Rahu Kaal · Hold Karo',
+        advice: 'Naya deal, signing ya serious argument is slot mein avoid karna smart rahega.'
+      });
+    } else {
+      slots.push({
+        start, end,
+        label,
+        range: `${fmtTime(start)} – ${fmtTime(end)}`,
+        level: meta.level,
+        title: `Day ${label} · ${meta.title.split('·')[1].trim()}`,
+        advice: meta.advice
+      });
+    }
   }
+  // 8 Night slots
   for (let i = 0; i < 8; i++) {
     const start = Math.round(sunset + i * nightPart);
     const end = Math.round(sunset + (i + 1) * nightPart);
     const label = NIGHT_CHOGHADIYA[dow][i];
     const meta = CHOGHADIYA_META[label] || CHOGHADIYA_META.Udveg;
     slots.push({
-      start, end, label: `Night ${label}`, range: `${fmtTime(start)} – ${fmtTime(end)}`,
-      level: meta.level, title: `Night ${label} · ${meta.title.split('·')[1].trim()}`, advice: meta.advice
+      start, end,
+      label: `Night ${label}`,
+      range: `${fmtTime(start)} – ${fmtTime(end)}`,
+      level: meta.level,
+      title: `Night ${label} · ${meta.title.split('·')[1].trim()}`,
+      advice: meta.advice
     });
   }
 
@@ -160,7 +179,9 @@ export default function handler(req, res) {
     vaar: VAAR_NAMES[dow],
     tithi: calcApproxTithi(year, month, day),
     dishaShool: DISHA_SHOOL[dow],
-    sunrise, sunset, nextSunrise,
+    sunrise,
+    sunset,
+    nextSunrise,
     sunriseLabel: fmtTime(sunrise),
     sunsetLabel: fmtTime(sunset),
     rahuKaal: `${fmtTime(rahuStart)} – ${fmtTime(rahuEnd)}`,

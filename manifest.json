@@ -1,0 +1,10 @@
+{
+  "name": "SamayTalks — Sahi Waqt Ka Saathi",
+  "short_name": "SamayTalks",
+  "description": "Simple, jargon-free daily Vedic timing and Hinglish astrology assistant.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF5",
+  "theme_color": "#7C5CFA",
+  "orientation": "portrait"
+}

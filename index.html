@@ -658,8 +658,9 @@
     }
 
     function formatMins(mins) {
-      let h = Math.floor(mins / 60);
-      const m = mins % 60;
+      const mNorm = ((mins % 1440) + 1440) % 1440;
+      let h = Math.floor(mNorm / 60);
+      const m = mNorm % 60;
       const ap = h >= 12 ? 'PM' : 'AM';
       h = h % 12; if (h === 0) h = 12;
       return `${h}:${String(m).padStart(2, '0')} ${ap}`;
@@ -1005,16 +1006,20 @@
         livePanchang = { ...livePanchang, ...data };
         DAY_SLOTS = data.slots;
         const sldr = $('timeSlider');
+        const endMax = data.nextSunrise || (data.sunrise + 1440);
         if (sldr) {
           sldr.min = String(data.sunrise);
-          sldr.max = String(data.sunset);
-          const mid = Math.round((data.sunrise + data.sunset) / 2);
-          sldr.value = String(mid);
-          updateSliderUI(mid);
+          sldr.max = String(endMax);
+          const nowIST = new Date(Date.now() + 5.5 * 3600 * 1000);
+          let nowMins = nowIST.getUTCHours() * 60 + nowIST.getUTCMinutes();
+          if (nowMins < data.sunrise) nowMins += 1440;
+          const clamped = Math.max(data.sunrise, Math.min(endMax, nowMins));
+          sldr.value = String(clamped);
+          updateSliderUI(clamped);
         }
         if ($('lblSunrise')) $('lblSunrise').textContent = data.sunriseLabel;
-        if ($('lblMidday')) $('lblMidday').textContent = formatMins(Math.round((data.sunrise + data.sunset) / 2));
-        if ($('lblSunset')) $('lblSunset').textContent = data.sunsetLabel;
+        if ($('lblMidday')) $('lblMidday').textContent = data.sunsetLabel;
+        if ($('lblSunset')) $('lblSunset').textContent = data.sunriseLabel + ' (+1d)';
         if ($('lblTithi')) $('lblTithi').textContent = data.tithi;
         if ($('lblRahu')) $('lblRahu').textContent = data.rahuKaal;
         if ($('lblAbhijit')) $('lblAbhijit').textContent = data.abhijit;

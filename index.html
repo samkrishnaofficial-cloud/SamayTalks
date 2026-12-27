@@ -3,89 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SamayTalks — Sahi Waqt Ka Simple Saathi</title>
+  <title>Samay Talks - Daily Astrology</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#7C5CFA" />
+  <meta name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="SamayTalks" />
+  <meta name="apple-mobile-web-app-title" content="Samay Talks" />
+  <script defer src="/_vercel/insights/script.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #FFF9F2;
-      --bg-card: #FFFFFF;
-      --ink: #231F3A;
-      --muted: #6C6688;
-      --purple: #7C5CFA;
-      --purple-soft: #EFEAFF;
-      --peach: #FF9F6E;
-      --sunny: #FFC845;
-      --mint: #18B885;
-      --coral: #F25C69;
+      --canvas: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE6;
+      --line: #E8E0D4;
+      --line-strong: #D9CEBE;
+      --ink: #1C1829;
+      --ink-2: #575166;
+      --ink-3: #8A8396;
+      --saffron: #C26E1A;
+      --saffron-soft: #FBF1E4;
+      --indigo: #2D2352;
+      --sage: #1E7A56;
+      --sage-soft: #ECF7F2;
+      --amber: #9E6700;
+      --amber-soft: #FCF5E6;
+      --rose: #B43742;
+      --rose-soft: #FCEEEF;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 200, 69, 0.28), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.30), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(255, 159, 110, 0.22), transparent 40%),
-        #F5EEFF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F1ECE3;
       color: var(--ink);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      -webkit-font-smoothing: antialiased;
     }
-    .font-display { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
-    .phone-shell {
+
+    .serif { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+
+    .app-frame {
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 92% 4%, rgba(255, 214, 102, 0.26), transparent 28%),
-        radial-gradient(circle at 6% 18%, rgba(196, 181, 253, 0.26), transparent 32%),
-        linear-gradient(180deg, #FFFBF5 0%, #F7F1FF 52%, #FFF7F0 100%);
-      position: relative;
+      background: var(--canvas);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 70px rgba(84, 58, 160, 0.16);
+      position: relative;
     }
+
     @media (min-width: 520px) {
-      .phone-shell {
-        min-height: calc(100vh - 28px);
-        max-height: calc(100vh - 28px);
-        margin: 14px 0;
-        border-radius: 34px;
-        border: 3px solid rgba(255, 255, 255, 0.9);
-        overflow: hidden;
+      .app-frame {
+        min-height: 100vh;
+        box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(28, 24, 41, 0.08);
       }
     }
-    .gold-card {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7EC 100%);
-      border: 2px solid #E9DEFF;
-      box-shadow: 0 10px 26px rgba(124, 92, 250, 0.10), 0 3px 0 #E4D7FF;
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid #EFE9FA;
-      box-shadow: 0 8px 20px rgba(85, 62, 145, 0.06), 0 3px 0 #EFE8FB;
+
+    .card-soft {
+      background: var(--surface-warm);
+      border: 1px solid transparent;
+      border-radius: 16px;
     }
-    .gold-btn {
-      background: linear-gradient(135deg, #8B6BFF 0%, #6D4DF5 100%);
+
+    .btn-primary {
+      background: var(--indigo);
       color: #FFFFFF;
-      font-weight: 700;
-      box-shadow: 0 6px 0 #5234D1, 0 12px 22px rgba(109, 77, 245, 0.28);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
-    .gold-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #5234D1, 0 6px 12px rgba(109, 77, 245, 0.22);
+    .btn-primary:hover { background: #3A2E68; }
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      font-weight: 500;
+      border-radius: 14px;
+      transition: background 0.15s ease;
     }
+    .btn-ghost:hover { background: var(--surface-warm); }
+
+    .field {
+      width: 100%;
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field:focus {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(194, 110, 26, 0.12);
+    }
+    .field:disabled { opacity: 0.45; }
+
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -93,200 +123,154 @@
       scrollbar-width: none;
     }
     .scroll-area::-webkit-scrollbar { display: none; }
-    .tab-btn { color: #8A83A8; transition: all 0.15s ease; }
-    .tab-btn.active { color: #6D4DF5; }
-    .tab-btn.active .tab-pill {
-      background: #EFEAFF;
-      border-color: #D7C8FF;
-      transform: translateY(-2px);
-      box-shadow: 0 3px 0 #DCD0FF;
-    }
-    .scenario-btn {
-      background: #FFFFFF;
-      border: 2px solid #EFE9FA;
-      box-shadow: 0 3px 0 #EAE1F8;
-      transition: all 0.14s ease;
-    }
-    .scenario-btn:hover, .scenario-btn.active {
-      background: #F4EEFF;
-      border-color: #9E84FF;
-      box-shadow: 0 3px 0 #C7B6FF;
-      transform: translateY(-1px);
-    }
-    .followup-pill {
-      background: #FFF9ED;
-      border: 2px solid #FFE2A8;
-      color: #6B4700;
-      font-weight: 600;
-      transition: all 0.14s ease;
-    }
-    .followup-pill:hover, .followup-pill.active {
-      background: #FFEDBE;
-      border-color: #FFC145;
-      color: #4D3200;
-    }
-    input[type="range"].time-slider {
+
+    /* Calm, precise range slider */
+    input[type="range"].timing-range {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
+      height: 4px;
       border-radius: 999px;
-      background: #EAE3F7;
+      background: var(--line);
       outline: none;
+      cursor: pointer;
     }
-    input[type="range"].time-slider::-webkit-slider-thumb {
+    input[type="range"].timing-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #FFD25A 0%, #FF9F43 100%);
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.45);
-      cursor: pointer;
+      background: var(--surface);
+      border: 2.5px solid var(--indigo);
+      box-shadow: 0 2px 8px rgba(28, 24, 41, 0.18);
+      cursor: grab;
     }
-    input[type="range"].time-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
+    input[type="range"].timing-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #FFD25A 0%, #FF9F43 100%);
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.45);
-      cursor: pointer;
+      background: var(--surface);
+      border: 2.5px solid var(--indigo);
+      box-shadow: 0 2px 8px rgba(28, 24, 41, 0.18);
+      cursor: grab;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    .nav-item {
+      color: var(--ink-3);
+      transition: color 0.15s ease;
     }
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    .nav-item.active {
+      color: var(--indigo);
     }
-    .fade-up { animation: fadeUp 0.25s ease forwards; }
-    .floaty { animation: floaty 3.2s ease-in-out infinite; }
+    .nav-item .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--saffron);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .nav-item.active .nav-dot { opacity: 1; }
+
+    .scenario-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .scenario-tile:hover { border-color: var(--line-strong); background: #FFFDFA; }
+    .scenario-tile:active { transform: scale(0.985); }
+
+    .slot-chip {
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .slot-chip:hover { opacity: 1; }
+
     .typing-dot {
-      width: 6px; height: 6px; border-radius: 999px; background: #7C5CFA;
+      width: 5px; height: 5px; border-radius: 999px; background: var(--ink-3);
       display: inline-block; animation: tbounce 1.2s infinite ease-in-out;
     }
     .typing-dot:nth-child(2) { animation-delay: 0.15s; }
     .typing-dot:nth-child(3) { animation-delay: 0.3s; }
     @keyframes tbounce {
-      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
-      40% { transform: scale(1.1); opacity: 1; }
+      0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
     }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rise { animation: rise 0.24s ease forwards; }
 
-    .font-brand { font-family: 'Cinzel', 'Fraunces', serif; letter-spacing: 0.02em; }
-    .font-display { font-family: 'Fraunces', Georgia, serif !important; letter-spacing: -0.015em; }
-    .star-sky {
-      background-image:
-        radial-gradient(1.6px 1.6px at 14% 8%, rgba(229, 169, 60, 0.55), transparent),
-        radial-gradient(1.3px 1.3px at 84% 12%, rgba(124, 92, 250, 0.45), transparent),
-        radial-gradient(1.5px 1.5px at 26% 24%, rgba(242, 92, 155, 0.35), transparent),
-        radial-gradient(1.2px 1.2px at 72% 32%, rgba(229, 169, 60, 0.45), transparent),
-        radial-gradient(1.4px 1.4px at 90% 56%, rgba(124, 92, 250, 0.35), transparent),
-        radial-gradient(1.5px 1.5px at 10% 68%, rgba(229, 169, 60, 0.42), transparent),
-        radial-gradient(1.2px 1.2px at 54% 82%, rgba(124, 92, 250, 0.32), transparent);
-    }
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .mandala-spin {
-      animation: slowSpin 48s linear infinite;
-      pointer-events: none;
-    }
-    .gold-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, #FFFFFF 0%, #FFF3DC 58%, #FCECE2 100%) !important;
-      border: 2px solid #E5D4FF !important;
-      box-shadow: 0 12px 28px rgba(114, 81, 224, 0.12), 0 3px 0 #DFCFFF !important;
-    }
-    .zodiac-badge {
+    .rashi-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #6B3B00;
-      line-height: 1;
-      padding: 0 7px;
-      height: 24px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #FFF3C4, #EFE4FF);
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 0 2px 8px rgba(124, 92, 250, 0.18);
+      background: var(--saffron-soft);
+      color: var(--saffron);
+      font-size: 11px;
+      font-weight: 600;
     }
-  </style><script defer src="/_vercel/insights/script.js"></script>
-  
+  </style>
 </head>
 <body>
-  <div class="phone-shell star-sky">
+  <div class="app-frame">
     <!-- Toast -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium bg-[#231F3A] text-[#FFE082] border-2 border-[#7C5CFA]/40 shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium bg-[#1C1829] text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
     <!-- ONBOARDING VIEW -->
-    <section id="viewOnboarding" class="flex-1 flex flex-col px-5 py-6 overflow-y-auto">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FFE082] to-[#FFC39A] border-2 border-white shadow-md floaty flex items-center justify-center">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="4.2" fill="#D46B1E"/>
-              <path d="M12 2.5L13.5 6.2L12 5.4L10.5 6.2L12 2.5ZM12 21.5L10.5 17.8L12 18.6L13.5 17.8L12 21.5ZM2.5 12L6.2 10.5L5.4 12L6.2 13.5L2.5 12ZM21.5 12L17.8 13.5L18.6 12L17.8 10.5L21.5 12ZM5.3 5.3L8.8 6.8L7.4 7.4L6.8 8.8L5.3 5.3ZM18.7 18.7L15.2 17.2L16.6 16.6L17.2 15.2L18.7 18.7ZM18.7 5.3L17.2 8.8L16.6 7.4L15.2 6.8L18.7 5.3ZM5.3 18.7L6.8 15.2L7.4 16.6L8.8 17.2L5.3 18.7Z" fill="#6D3BB8"/>
-            </svg>
-          </div>
-          <div>
-            <div class="font-brand text-[16px] font-bold text-[#2B1D52]">SamayTalks</div>
-            <div class="text-[11px] text-[#736C91]">✨ ✦ Waqt ki seedhi baat</div>
-          </div>
+    <section id="viewOnboarding" class="flex-1 flex flex-col px-6 py-8 overflow-y-auto">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="w-10 h-10 rounded-full bg-[#FBF1E4] border border-[#EED9BA] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="4.5" fill="#C26E1A"/>
+            <path d="M12 2.2L13.1 5.6H10.9L12 2.2ZM12 21.8L10.9 18.4H13.1L12 21.8ZM2.2 12L5.6 10.9V13.1L2.2 12ZM21.8 12L18.4 13.1V10.9L21.8 12ZM5.1 5.1L8.1 6.7L6.7 8.1L5.1 5.1ZM18.9 18.9L15.9 17.3L17.3 15.9L18.9 18.9ZM18.9 5.1L17.3 8.1L15.9 6.7L18.9 5.1ZM5.1 18.9L6.7 15.9L8.1 17.3L5.1 18.9Z" fill="#C26E1A"/>
+          </svg>
         </div>
-        <span class="text-[10px] font-medium px-2.5 py-1 rounded-full bg-[#E6FBF3] border-2 border-[#A7F0D3] text-[#0F9D6F]">Free to use</span>
+        <div>
+          <div class="serif text-[19px] font-semibold text-[#1C1829] leading-none">Samay Talks</div>
+          <div class="text-[11px] text-[#8A8396] tracking-wide mt-0.5">Daily Astrology</div>
+        </div>
       </div>
 
-      <div class="mb-6">
-        <h1 class="font-display text-[28px] leading-[1.18] text-[#231F3A] mb-2">
-          Grah, Kundli aur <span class="bg-gradient-to-r from-[#D46B1E] via-[#C85CC4] to-[#6D4DF5] bg-clip-text text-transparent">sahi waqt</span> — seedhi baat ✨
+      <div class="mb-7">
+        <h1 class="serif text-[32px] leading-[1.12] font-medium text-[#1C1829] mb-2.5">
+          Har roz ka<br />sahi samay.
         </h1>
-        <p class="text-[13px] leading-relaxed text-[#736C91]">
-          Apni birth details ek baar daaliye — roz jaaniye kab <strong>go</strong> hai, kab <strong>wait</strong>, aur kab <strong>hold</strong>.
+        <p class="text-[14px] leading-relaxed text-[#575166]">
+          Apni birth details ek baar daalein — roz simple Hinglish mein jaanein kab aage badhna hai aur kab rukna hai.
         </p>
       </div>
 
-      <div class="flex items-center gap-2 mb-3 flex-wrap">
-        <span class="text-[10.5px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-gradient-to-r from-[#FFF3C4] to-[#FFE4D1] text-[#875300] border border-[#F5D68E]">ॐ · Vedic Jyotish</span>
-        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EFEAFF] text-[#6D4DF5]">🌙 Daily Mood</span>
-        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FFF2D9] text-[#A86200]">☀️ Best Timing</span>
-        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#E6FBF3] text-[#0B875E]">💚 Simple Hinglish</span>
-      </div>
-      <form id="onboardingForm" class="gold-card rounded-2xl p-4 space-y-3.5">
+      <form id="onboardingForm" class="card p-5 space-y-4">
         <div>
-          <label class="block text-[11px] font-medium text-[#554E75] mb-1.5" for="inpName">Aapka Naam</label>
-          <input id="inpName" type="text" required placeholder="e.g. Rohan / Priya" value="Aarav"
-            class="w-full rounded-xl bg-[#F6F1FF] border border-[#E6DCFB] px-3.5 py-2.5 text-sm text-[#231F3A] placeholder-[#A39CC0] focus:outline-none focus:border-[#8B6BFF]" />
+          <label class="block text-[11.5px] font-medium text-[#575166] mb-1.5" for="inpName">Naam</label>
+          <input id="inpName" type="text" required placeholder="e.g. Rohan" value="Aarav" class="field" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-medium text-[#554E75] mb-1.5" for="inpDob">Date of Birth</label>
-            <input id="inpDob" type="date" required value="1995-08-14"
-              class="w-full rounded-xl bg-[#F6F1FF] border border-[#E6DCFB] px-3 py-2.5 text-[13px] text-[#231F3A] focus:outline-none focus:border-[#8B6BFF]" />
+            <label class="block text-[11.5px] font-medium text-[#575166] mb-1.5" for="inpDob">Date of Birth</label>
+            <input id="inpDob" type="date" required value="1995-08-14" class="field text-[13px]" />
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-[#554E75] mb-1.5" for="inpTob">Time of Birth</label>
-            <input id="inpTob" type="time" value="09:35"
-              class="w-full rounded-xl bg-[#F6F1FF] border border-[#E6DCFB] px-3 py-2.5 text-[13px] text-[#231F3A] focus:outline-none focus:border-[#8B6BFF] disabled:opacity-40" />
+            <label class="block text-[11.5px] font-medium text-[#575166] mb-1.5" for="inpTob">Time of Birth</label>
+            <input id="inpTob" type="time" value="09:35" class="field text-[13px]" />
           </div>
         </div>
 
-        <label class="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
-          <input id="chkNoTime" type="checkbox" class="w-4 h-4 rounded accent-[#7C5CFA]" />
-          <span class="text-[12px] text-[#554E75]">Exact time nahi pata <span class="text-[#8D86AD]">(no problem, Moon chart use hoga)</span></span>
+        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+          <input id="chkNoTime" type="checkbox" class="w-4 h-4 rounded accent-[#2D2352]" />
+          <span class="text-[12.5px] text-[#575166]">Exact time nahi pata</span>
         </label>
 
         <div>
-          <label class="block text-[11px] font-medium text-[#554E75] mb-1.5" for="inpCity">Aapka Sheher (City)</label>
-          <select id="inpCity"
-            class="w-full rounded-xl bg-[#F6F1FF] border border-[#E6DCFB] px-3.5 py-2.5 text-sm text-[#231F3A] focus:outline-none focus:border-[#8B6BFF]">
+          <label class="block text-[11.5px] font-medium text-[#575166] mb-1.5" for="inpCity">City</label>
+          <select id="inpCity" class="field">
             <option value="Ahmedabad, Gujarat">Ahmedabad, Gujarat</option>
             <option value="Mumbai, Maharashtra">Mumbai, Maharashtra</option>
             <option value="New Delhi, Delhi">New Delhi, Delhi</option>
@@ -299,235 +283,224 @@
           </select>
         </div>
 
-        <button type="submit" class="gold-btn w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2 mt-1">
+        <button type="submit" class="btn-primary w-full py-3.5 text-[14px] flex items-center justify-center gap-2 mt-1">
           <span>Shuru Karein</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </form>
 
-      <button id="btnQuickDemo" type="button" class="mt-3 w-full py-2.5 rounded-xl text-xs font-medium text-[#4B4469] bg-[#F5F0FF] border border-[#E6DCFB] hover:bg-[#EAE1FF] transition">
-        1-Tap Demo Dekho (Sample Profile)
+      <button id="btnQuickDemo" type="button" class="btn-ghost mt-3 w-full py-3 text-[13px]">
+        Try sample profile
       </button>
-
-
     </section>
 
     <!-- MAIN APP -->
     <div id="viewApp" class="hidden flex-1 flex flex-col min-h-0">
-      <!-- Header -->
-      <header class="px-4 pt-4 pb-3 flex items-center justify-between border-b border-[#EFE9FA] bg-[#FFFBF5]/90 backdrop-blur-md shrink-0">
+      <!-- Calm, Minimal Top Bar -->
+      <header class="px-5 pt-5 pb-3.5 flex items-center justify-between bg-[#FAF7F2]/95 backdrop-blur-md sticky top-0 z-20 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FFE082] to-[#FBBF77] border-2 border-white shadow-sm flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#FBF1E4] border border-[#EED9BA] flex items-center justify-center shrink-0">
             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="4.2" fill="#D46B1E"/>
-              <path d="M12 2.5L13.5 6.2L12 5.4L10.5 6.2L12 2.5ZM12 21.5L10.5 17.8L12 18.6L13.5 17.8L12 21.5ZM2.5 12L6.2 10.5L5.4 12L6.2 13.5L2.5 12ZM21.5 12L17.8 13.5L18.6 12L17.8 10.5L21.5 12ZM5.3 5.3L8.8 6.8L7.4 7.4L6.8 8.8L5.3 5.3ZM18.7 18.7L15.2 17.2L16.6 16.6L17.2 15.2L18.7 18.7ZM18.7 5.3L17.2 8.8L16.6 7.4L15.2 6.8L18.7 5.3ZM5.3 18.7L6.8 15.2L7.4 16.6L8.8 17.2L5.3 18.7Z" fill="#6D3BB8"/>
+              <circle cx="12" cy="12" r="4.5" fill="#C26E1A"/>
+              <path d="M12 2.2L13.1 5.6H10.9L12 2.2ZM12 21.8L10.9 18.4H13.1L12 21.8ZM2.2 12L5.6 10.9V13.1L2.2 12ZM21.8 12L18.4 13.1V10.9L21.8 12Z" fill="#C26E1A"/>
             </svg>
           </div>
           <div class="min-w-0">
-            <div id="headerTitle" class="text-[14px] font-semibold text-[#231F3A] truncate">Namaste, Aarav</div>
-            <div id="headerSub" class="text-[11px] text-[#736C91] truncate">Sat, 26 Dec · Ahmedabad</div>
+            <div id="headerTitle" class="serif text-[17px] font-medium text-[#1C1829] leading-tight truncate">Namaste, Aarav</div>
+            <div id="headerSub" class="text-[11.5px] text-[#8A8396] truncate">Sun, 27 Dec · Ahmedabad</div>
           </div>
         </div>
-        <span class="text-[10px] font-medium px-2.5 py-1 rounded-full bg-[#E6FBF3] border-2 border-[#A7F0D3] text-[#0F9D6F] shrink-0">FREE</span>
+        <span id="headerRashi" class="rashi-pill shrink-0">कन्या</span>
       </header>
 
-      <!-- TAB 1: AAJ (TODAY) -->
-      <main id="tabToday" class="scroll-area px-4 py-4 space-y-4">
-        <!-- Simple Day Readiness Card (No heavy jargon!) -->
-        <div class="gold-card rounded-2xl p-4 fade-up">
-          <svg class="mandala-spin absolute -right-12 -top-12 w-40 h-40 opacity-[0.22]" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="80" cy="80" r="68" stroke="#D9A13B" stroke-width="1.2" stroke-dasharray="4 4"/>
-            <circle cx="80" cy="80" r="50" stroke="#8B6BFF" stroke-width="1.1"/>
-            <circle cx="80" cy="80" r="30" stroke="#D9A13B" stroke-width="1"/>
-            <polygon points="80,14 94,66 146,80 94,94 80,146 66,94 14,80 66,66" stroke="#8B6BFF" stroke-width="0.9" fill="none"/>
-            <polygon points="80,26 118,42 134,80 118,118 80,134 42,118 26,80 42,42" stroke="#D9A13B" stroke-width="0.8" fill="none"/>
-          </svg>
-          <div class="flex items-start justify-between gap-3 mb-2.5">
-            <div>
-              <div id="daySignalPill" class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E6FBF3] text-[#0F9D6F] border border-[#96ECCB] mb-2">
-                ● Aaj Green Signal Hai
+      <!-- TAB 1: AAJ -->
+      <main id="tabToday" class="scroll-area px-5 pb-6 space-y-5">
+        <!-- Editorial Hero Summary -->
+        <section class="card p-5 rise">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="space-y-2">
+              <div id="daySignalPill" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E7A56] bg-[#ECF7F2] px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1E7A56]"></span>
+                Supportive Day
               </div>
-              <h2 id="dayHeadline" class="font-display text-[20px] leading-snug text-[#231F3A]">
+              <h2 id="dayHeadline" class="serif text-[23px] leading-[1.2] font-medium text-[#1C1829]">
                 Soch-samajh ke kiye gaye kaam aaj aage badhenge.
               </h2>
             </div>
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FFF3C4] to-[#FFE2E9] border-2 border-white shadow-md flex flex-col items-center justify-center shrink-0">
-              <div id="dayScore" class="text-[20px] font-bold text-[#6D4DF5] leading-none">82</div>
-              <div class="text-[9px] text-[#736C91] uppercase tracking-wider mt-0.5">/ 100</div>
+            <div class="text-right shrink-0 pt-1">
+              <div id="dayScore" class="serif text-[34px] leading-none font-medium text-[#2D2352]">82</div>
+              <div class="text-[10.5px] text-[#8A8396] mt-1">score</div>
             </div>
           </div>
 
-          <p id="dayPlainNote" class="text-[12.5px] leading-relaxed text-[#4B4469] mb-3.5">
-            Subah 9:59 se 11:19 AM tak thoda ruko. Dopahar 12:18 se 1:01 PM ya shaam 3:21 se 4:41 PM best window hai.
+          <p id="dayPlainNote" class="text-[13.5px] leading-relaxed text-[#575166] mb-4">
+            Subah Rahu Kaal avoid karein. Important kaam aur calls ke liye dopahar best rahegi.
           </p>
 
-          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#EFE9FA]">
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#EFE9DE]">
             <div>
-              <div class="text-[10px] text-[#7D769C] uppercase">Aaj Ka Rang</div>
-              <div id="luckyColor" class="text-[12px] font-semibold text-[#231F3A] mt-0.5">Mustard Gold</div>
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Rang</div>
+              <div id="luckyColor" class="text-[13px] font-semibold text-[#1C1829] mt-0.5">Mustard</div>
             </div>
             <div>
-              <div class="text-[10px] text-[#7D769C] uppercase">Lucky No.</div>
-              <div id="luckyNum" class="text-[12px] font-semibold text-[#231F3A] mt-0.5">3 &amp; 9</div>
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Lucky No.</div>
+              <div id="luckyNum" class="text-[13px] font-semibold text-[#1C1829] mt-0.5">3 &amp; 9</div>
             </div>
             <div>
-              <div class="text-[10px] text-[#7D769C] uppercase">Mind Vibe</div>
-              <div id="mindVibe" class="text-[12px] font-semibold text-[#0F9D6F] mt-0.5">Focused</div>
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Vibe</div>
+              <div id="mindVibe" class="text-[13px] font-semibold text-[#1E7A56] mt-0.5">Focused</div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Interactive Sunrise-to-Sunset Timing Bar -->
-        <div class="glass-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
+        <!-- Clean 24-Hour Timing Explorer -->
+        <section class="card p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-[13px] font-semibold text-[#231F3A]">Aaj Ka Timing Slider ⏰</h3>
-              <p class="text-[11px] text-[#736C91]">Slide karke kisi bhi time ka signal dekho</p>
+              <h3 class="text-[14px] font-semibold text-[#1C1829]">24-Hour Choghadiya</h3>
+              <p class="text-[12px] text-[#8A8396]">Slide or tap any block to check timing</p>
             </div>
-            <div id="sliderTimeLabel" class="text-[13px] font-semibold text-[#6D4DF5] bg-[#F6F1FF] px-2.5 py-1 rounded-lg border border-[#DFD1FF]">12:30 PM</div>
+            <div id="sliderTimeLabel" class="text-[13px] font-semibold text-[#2D2352] bg-[#F4EFE6] px-2.5 py-1 rounded-lg tabular-nums shrink-0">12:30 PM</div>
           </div>
 
-          <!-- Colored slot bar (7:18 AM - 6:01 PM) -->
-          <div id="slotBar" class="w-full h-4 rounded-full overflow-hidden flex gap-[3px] bg-[#EFE9FA] p-[3px]"></div>
-
-          <input id="timeSlider" type="range" min="438" max="1081" value="750" step="1" class="time-slider" aria-label="Pick a time today" />
-
-          <div class="flex justify-between text-[10px] text-[#7D769C]">
-            <span id="lblSunrise">7:18 AM</span>
-            <span id="lblMidday">12:30 PM</span>
-            <span id="lblSunset">6:01 PM</span>
+          <div class="space-y-2">
+            <div id="slotBar" class="w-full h-3 rounded-full overflow-hidden flex gap-[2px] bg-[#EFE9DE] p-[2px]"></div>
+            <input id="timeSlider" type="range" min="439" max="1879" value="750" step="1" class="timing-range" aria-label="Select time" />
+            <div class="flex justify-between text-[10.5px] text-[#8A8396] tabular-nums">
+              <span id="lblSunrise">7:19 AM</span>
+              <span id="lblMidday">6:02 PM</span>
+              <span id="lblSunset">7:19 AM (+1d)</span>
+            </div>
           </div>
 
-          <div id="slotDetailBox" class="rounded-xl p-3 bg-[#E6FBF3] border-2 border-[#A7F0D3] transition-colors">
-            <div class="flex items-center justify-between mb-1">
-              <span id="slotStatusTitle" class="text-[12px] font-semibold text-[#0F9D6F]">Best Time · Go Ahead</span>
-              <span id="slotRangeText" class="text-[11px] text-[#4B4469]">12:18 – 1:01 PM</span>
+          <div id="slotDetailBox" class="rounded-2xl p-3.5 bg-[#ECF7F2] border border-[#CFE9DC] transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span id="slotStatusTitle" class="text-[13px] font-semibold text-[#1E7A56]">Best Time · Go Ahead</span>
+              <span id="slotRangeText" class="text-[11.5px] text-[#575166] tabular-nums">12:18 – 1:01 PM</span>
             </div>
-            <p id="slotAdviceText" class="text-[12px] text-[#393354] leading-relaxed">
-              Important call, signing ya naya kaam shuru karne ke liye aaj ka sabse supportive window hai.
+            <p id="slotAdviceText" class="text-[12.5px] text-[#3B3647] leading-relaxed">
+              Important call, signing ya naya kaam shuru karne ke liye aaj ka strongest window.
             </p>
           </div>
 
-          <button id="btnTogglePanchang" type="button" class="w-full flex items-center justify-between text-[11.5px] text-[#736C91] pt-1 hover:text-[#6D4DF5] transition">
+          <button id="btnTogglePanchang" type="button" class="w-full flex items-center justify-between pt-2 border-t border-[#EFE9DE] text-[12.5px] font-medium text-[#575166] hover:text-[#1C1829] transition">
             <span>Aaj Ka Panchang</span>
-            <i data-lucide="chevron-down" id="panchangChevron" class="w-4 h-4 transition-transform"></i>
+            <i data-lucide="chevron-down" id="panchangChevron" class="w-4 h-4 text-[#8A8396] transition-transform"></i>
           </button>
-          <div id="panchangDetails" class="hidden pt-2 border-t border-[#EFE9FA] grid grid-cols-2 gap-2 text-[11px]">
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Tithi</span>
-              <span id="lblTithi" class="text-[#231F3A] font-medium">Krishna Tritiya (till 8:05 PM)</span>
+
+          <div id="panchangDetails" class="hidden grid grid-cols-2 gap-2.5 text-[12px] pt-1">
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Tithi</div>
+              <div id="lblTithi" class="font-medium text-[#1C1829] mt-0.5">Krishna Tritiya</div>
             </div>
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Nakshatra</span>
-              <span class="text-[#231F3A] font-medium">Pushya (till 8:12 PM)</span>
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Nakshatra</div>
+              <div id="lblNak" class="font-medium text-[#1C1829] mt-0.5">Pushya</div>
             </div>
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Rahu Kaal</span>
-              <span id="lblRahu" class="text-[#D63C4D] font-medium">9:59 – 11:19 AM</span>
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Abhijit Muhurta</div>
+              <div id="lblAbhijit" class="font-medium text-[#1E7A56] mt-0.5">12:18 – 1:01 PM</div>
             </div>
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Abhijit Muhurta</span>
-              <span id="lblAbhijit" class="text-[#0F9D6F] font-medium">12:18 – 1:01 PM</span>
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Rahu Kaal</div>
+              <div id="lblRahu" class="font-medium text-[#B43742] mt-0.5">9:59 – 11:19 AM</div>
             </div>
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Vaar</span>
-              <span id="lblVaar" class="text-[#231F3A] font-medium">Shanivara (Sat)</span>
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Vaar</div>
+              <div id="lblVaar" class="font-medium text-[#1C1829] mt-0.5">Ravivara (Sun)</div>
             </div>
-            <div class="rounded-lg bg-[#F6F1FF] p-2">
-              <span class="text-[#7D769C] block">Disha Shool</span>
-              <span id="lblDisha" class="text-[#B47200] font-medium">East (dahi)</span>
+            <div class="card-soft p-3">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Disha Shool</div>
+              <div id="lblDisha" class="font-medium text-[#9E6700] mt-0.5">West</div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- 1-Tap Life Checks -->
-        <div class="glass-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-[13px] font-semibold text-[#231F3A]">Aaj kya plan hai? ✨</h3>
-            <span class="text-[10.5px] text-[#6D4DF5]">1-tap answer</span>
+        <!-- Clean 2-Column Quick Prompts -->
+        <section class="space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h3 class="text-[14px] font-semibold text-[#1C1829]">Aaj kya plan hai?</h3>
+            <span class="text-[11.5px] text-[#8A8396]">Ask directly</span>
           </div>
           <div id="todayScenarioGrid" class="grid grid-cols-2 gap-2.5"></div>
-        </div>
+        </section>
       </main>
 
-      <!-- TAB 2: POOCHEIN (ASTROLOGY Q&A CHAT) -->
-      <main id="tabFaisla" class="hidden flex-1 flex flex-col min-h-0">
-        <div id="chatMessages" class="scroll-area px-4 py-4 space-y-3"></div>
-        <form id="chatForm" class="px-3.5 py-3 border-t border-[#EFE9FA] bg-white/95 shrink-0 flex items-center gap-2">
+      <!-- TAB 2: POOCHEIN -->
+      <main id="tabChat" class="hidden flex-1 flex flex-col min-h-0">
+        <div id="chatMessages" class="scroll-area px-5 py-4 space-y-3.5"></div>
+        <form id="chatForm" class="px-4 py-3 border-t border-[#E8E0D4] bg-[#FFFFFF] shrink-0 flex items-center gap-2.5">
           <input id="chatInput" type="text" placeholder="Koi bhi astrology sawal poochho..."
-            class="flex-1 rounded-2xl bg-[#F6F1FF] border-2 border-[#E6DCFB] px-3.5 py-2.5 text-[13px] text-[#231F3A] placeholder-[#9690B3] focus:outline-none focus:border-[#8B6BFF]" />
+            class="flex-1 bg-[#FAF7F2] border border-[#DFD5C6] rounded-full px-4 py-2.5 text-[13.5px] text-[#1C1829] placeholder-[#958EA0] focus:outline-none focus:border-[#C26E1A]" />
           <button type="submit" aria-label="Send"
-            class="gold-btn w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
-            <i data-lucide="send" class="w-4 h-4"></i>
+            class="btn-primary w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
           </button>
         </form>
       </main>
 
-      <!-- TAB 3: KUNDLI & VALIDATION INSIGHTS -->
-      <main id="tabProfile" class="hidden scroll-area px-4 py-4 space-y-4">
-        <div class="gold-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
+      <!-- TAB 3: PROFILE -->
+      <main id="tabProfile" class="hidden scroll-area px-5 pb-6 space-y-4">
+        <section class="card p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2"><span class="text-[#D47A1E] text-sm font-bold">ॐ</span><h2 id="pName" class="font-display text-[21px] text-[#231F3A]">Aarav</h2></div>
-              <p id="pMeta" class="text-[11.5px] text-[#736C91]">14 Aug 1995 · 09:35 · Ahmedabad</p>
+              <h2 id="pName" class="serif text-[24px] font-medium text-[#1C1829] leading-tight">Aarav</h2>
+              <p id="pMeta" class="text-[12.5px] text-[#8A8396] mt-0.5">1995-08-14 · 09:35 · Ahmedabad</p>
             </div>
-            <button id="btnEditBirth" type="button" class="px-3 py-1.5 rounded-lg bg-[#F5F0FF] border border-[#E6DCFB] text-[11px] text-[#6D4DF5] hover:bg-[#EAE1FF]">Edit</button>
+            <button id="btnEditBirth" type="button" class="btn-ghost px-3.5 py-1.5 text-[12px]">Edit</button>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-xl bg-[#F6F1FF] border border-[#EFE9FA] p-3">
-              <div class="text-[10px] text-[#7D769C] uppercase">Janam Rashi</div>
-              <div class="flex items-center gap-2 mt-0.5"><span id="pRashiGlyph" class="zodiac-badge">कन्या</span><div id="pRashi" class="text-[13px] font-semibold text-[#231F3A]">Kanya (Virgo)</div></div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="card-soft p-3.5">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Janam Rashi</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="pRashiGlyph" class="rashi-pill">कन्या</span>
+                <span id="pRashi" class="text-[13.5px] font-semibold text-[#1C1829]">Kanya</span>
+              </div>
             </div>
-            <div class="rounded-xl bg-[#F6F1FF] border border-[#EFE9FA] p-3">
-              <div class="text-[10px] text-[#7D769C] uppercase">Active Dasha Vibe</div>
-              <div id="pPhase" class="text-[13px] font-semibold text-[#6D4DF5] mt-0.5">Growth &amp; Focus</div>
+            <div class="card-soft p-3.5">
+              <div class="text-[10.5px] text-[#8A8396] uppercase tracking-wider">Active Dasha</div>
+              <div id="pPhase" class="text-[13.5px] font-semibold text-[#1C1829] mt-1">Focus &amp; Detail</div>
             </div>
           </div>
 
-          <div class="rounded-xl bg-[#F6F1FF] border border-[#EFE9FA] p-3 flex items-center justify-between">
+          <div class="flex items-center justify-between pt-3 border-t border-[#EFE9DE] text-[12.5px]">
             <div>
-              <div class="text-[10px] text-[#7D769C] uppercase">Lagna · Nakshatra</div>
-              <div id="pExtra" class="text-[12px] text-[#4B4469] mt-0.5">Kanya Lagna · Hasta</div>
+              <span class="text-[#8A8396]">Lagna · Nakshatra: </span>
+              <span id="pExtra" class="font-medium text-[#1C1829]">Kanya · Hasta</span>
             </div>
-            <span id="pModeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-[#F5F0FF] text-[#736C91]">Full Chart</span>
+            <span id="pModeBadge" class="text-[11px] text-[#8A8396]">Full Chart</span>
           </div>
-        </div>
+        </section>
 
-        <!-- Soft Future Pro Interest (No Paywall) -->
-        <div class="glass-card rounded-2xl p-4 space-y-2.5 border-[#EFE3FF]">
-          <div class="flex items-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4 text-[#3B2667]"></i>
-            <h3 class="text-[13px] font-semibold text-[#231F3A]">Coming Soon: Partner &amp; Family Vibe 💫</h3>
-          </div>
-          <p class="text-[12px] text-[#736C91] leading-relaxed">
-            Shaadi, partner match aur poore saal ka simple timing roadmap.
+        <section class="card p-5 space-y-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#C26E1A]">Coming Soon</div>
+          <h3 class="serif text-[20px] font-medium text-[#1C1829]">Partner Match &amp; Yearly Roadmap</h3>
+          <p class="text-[13px] text-[#575166] leading-relaxed">
+            Shaadi compatibility aur poore saal ka simple timing calendar.
           </p>
-          <button id="btnWaitlist" type="button" class="gold-btn w-full py-2.5 rounded-xl text-[12.5px]">
-            Haan, Early Access Notify Karo
+          <button id="btnWaitlist" type="button" class="btn-primary w-full py-3 text-[13.5px]">
+            Notify Me
           </button>
-        </div>
+        </section>
       </main>
 
-      <!-- Bottom Nav -->
-      <nav class="px-4 py-2 border-t border-[#EFE9FA] bg-white/95 backdrop-blur-md grid grid-cols-3 gap-2 shrink-0">
-        <button type="button" class="tab-btn active flex flex-col items-center gap-1 py-1" data-tab="Today">
-          <div class="tab-pill px-4 py-1 rounded-full border border-transparent">
-            <i data-lucide="sun" class="w-4.5 h-4.5"></i>
-          </div>
-          <span class="text-[10.5px] font-medium">Aaj</span>
+      <!-- Minimal Bottom Tab Bar -->
+      <nav class="px-6 py-2.5 border-t border-[#E8E0D4] bg-[#FFFFFF]/95 backdrop-blur-md grid grid-cols-3 shrink-0">
+        <button type="button" class="nav-item active flex flex-col items-center gap-1 py-1" data-tab="Today">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">Aaj</span>
+          <span class="nav-dot"></span>
         </button>
-        <button type="button" class="tab-btn flex flex-col items-center gap-1 py-1" data-tab="Faisla">
-          <div class="tab-pill px-4 py-1 rounded-full border border-transparent">
-            <i data-lucide="message-circle" class="w-4.5 h-4.5"></i>
-          </div>
-          <span class="text-[10.5px] font-medium">Poochein</span>
+        <button type="button" class="nav-item flex flex-col items-center gap-1 py-1" data-tab="Chat">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">Poochein</span>
+          <span class="nav-dot"></span>
         </button>
-        <button type="button" class="tab-btn flex flex-col items-center gap-1 py-1" data-tab="Profile">
-          <div class="tab-pill px-4 py-1 rounded-full border border-transparent">
-            <i data-lucide="user" class="w-4.5 h-4.5"></i>
-          </div>
-          <span class="text-[10.5px] font-medium">Profile</span>
+        <button type="button" class="nav-item flex flex-col items-center gap-1 py-1" data-tab="Profile">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">Profile</span>
+          <span class="nav-dot"></span>
         </button>
       </nav>
     </div>
@@ -540,18 +513,18 @@
     };
 
     const RASHIS = [
-      { name: 'Mesha', eng: 'Aries', color: 'Coral Red', nums: '1 & 9', phase: 'Action & Courage' },
-      { name: 'Vrishabha', eng: 'Taurus', color: 'Cream White', nums: '2 & 6', phase: 'Steady Stability' },
-      { name: 'Mithuna', eng: 'Gemini', color: 'Mint Green', nums: '3 & 5', phase: 'Smart Communication' },
-      { name: 'Karka', eng: 'Cancer', color: 'Pearl White', nums: '2 & 7', phase: 'Care & Clarity' },
-      { name: 'Simha', eng: 'Leo', color: 'Saffron Gold', nums: '1 & 5', phase: 'Visibility & Lead' },
-      { name: 'Kanya', eng: 'Virgo', color: 'Emerald Green', nums: '5 & 6', phase: 'Focus & Detail' },
-      { name: 'Tula', eng: 'Libra', color: 'Soft Sky', nums: '6 & 8', phase: 'Balance & Harmony' },
-      { name: 'Vrishchika', eng: 'Scorpio', color: 'Deep Maroon', nums: '9 & 3', phase: 'Deep Reset' },
-      { name: 'Dhanu', eng: 'Sagittarius', color: 'Mustard Gold', nums: '3 & 9', phase: 'Patience & Pause' },
-      { name: 'Makara', eng: 'Capricorn', color: 'Royal Indigo', nums: '4 & 8', phase: 'Build & Discipline' },
-      { name: 'Kumbha', eng: 'Aquarius', color: 'Teal Blue', nums: '4 & 7', phase: 'Fresh Ideas' },
-      { name: 'Meena', eng: 'Pisces', color: 'Warm Yellow', nums: '3 & 7', phase: 'Calm Reflection' }
+      { name: 'Mesha', eng: 'Aries', color: 'Coral', nums: '1 & 9', phase: 'Action & Courage' },
+      { name: 'Vrishabha', eng: 'Taurus', color: 'Ivory', nums: '2 & 6', phase: 'Steady Stability' },
+      { name: 'Mithuna', eng: 'Gemini', color: 'Sage', nums: '3 & 5', phase: 'Clear Speech' },
+      { name: 'Karka', eng: 'Cancer', color: 'Pearl', nums: '2 & 7', phase: 'Care & Clarity' },
+      { name: 'Simha', eng: 'Leo', color: 'Saffron', nums: '1 & 5', phase: 'Lead & Shine' },
+      { name: 'Kanya', eng: 'Virgo', color: 'Emerald', nums: '5 & 6', phase: 'Focus & Detail' },
+      { name: 'Tula', eng: 'Libra', color: 'Sky Blue', nums: '6 & 8', phase: 'Balance' },
+      { name: 'Vrishchika', eng: 'Scorpio', color: 'Maroon', nums: '9 & 3', phase: 'Deep Reset' },
+      { name: 'Dhanu', eng: 'Sagittarius', color: 'Mustard', nums: '3 & 9', phase: 'Patience' },
+      { name: 'Makara', eng: 'Capricorn', color: 'Indigo', nums: '4 & 8', phase: 'Discipline' },
+      { name: 'Kumbha', eng: 'Aquarius', color: 'Teal', nums: '4 & 7', phase: 'Fresh Ideas' },
+      { name: 'Meena', eng: 'Pisces', color: 'Ochre', nums: '3 & 7', phase: 'Reflection' }
     ];
 
     const NAKSHATRAS = [
@@ -567,33 +540,40 @@
 
     const FAVORABLE_CHANDRA = ['Vrishabha', 'Karka', 'Kanya', 'Tula', 'Makara', 'Kumbha'];
 
-    // Verified Ahmedabad 26 Dec 2026 daylight timing blocks (minutes from midnight)
     let DAY_SLOTS = [
-      { start: 438, end: 518, label: 'Gulika Kaal', range: '7:18 – 8:38 AM', level: 'wait', title: 'Slow Start · Routine Work', advice: 'Heavy decisions subah skip karo. Walk, chai aur planning ke liye theek hai.' },
-      { start: 518, end: 599, label: 'Shubh', range: '8:38 – 9:59 AM', level: 'good', title: 'Good Time · Clear Head', advice: 'Emails, study, aur daily calls start karne ke liye achha morning window.' },
-      { start: 599, end: 679, label: 'Rahu Kaal', range: '9:59 – 11:19 AM', level: 'avoid', title: 'Rahu Kaal · Hold Karo', advice: 'Naya deal, signing ya serious argument is slot mein avoid karna smart rahega.' },
-      { start: 679, end: 738, label: 'Udveg', range: '11:19 AM – 12:18 PM', level: 'wait', title: 'Neutral · Routine Only', advice: 'Pending kaam niptao, bade decisions bas 12:18 PM tak pause rakho.' },
-      { start: 738, end: 781, label: 'Abhijit Muhurta', range: '12:18 – 1:01 PM', level: 'good', title: 'Best Time · Go Ahead', advice: 'Important call, signing ya naya kaam shuru karne ke liye aaj ka strongest window.' },
-      { start: 781, end: 840, label: 'Char', range: '1:01 – 2:00 PM', level: 'wait', title: 'Neutral · Travel OK', advice: 'Movement, lunch meetings aur errand ke liye flexible slot.' },
-      { start: 840, end: 921, label: 'Labh', range: '2:00 – 3:21 PM', level: 'good', title: 'Good Time · Work & Trade', advice: 'Follow-ups, business discussions aur productive tasks ke liye supportive time.' },
-      { start: 921, end: 1001, label: 'Amrit', range: '3:21 – 4:41 PM', level: 'good', title: 'Best Time · Smooth Flow', advice: 'High-trust conversations, family calls aur creative decisions ke liye best shaam window.' },
-      { start: 1001, end: 1081, label: 'Kaal', range: '4:41 – 6:01 PM', level: 'avoid', title: 'Wrap-Up Time · Avoid New', advice: 'Din ke kaam finish karo; koi naya risk ya heated discussion kal pe chhodo.' }
+      { start: 439, end: 519, label: 'Day Udveg', range: '7:19 – 8:39 AM', level: 'wait', title: 'Slow Start · Routine Work', advice: 'Heavy decisions subah skip karein. Planning aur routine kaam ke liye sahi.' },
+      { start: 519, end: 600, label: 'Day Char', range: '8:39 – 10:00 AM', level: 'wait', title: 'Neutral · Movement OK', advice: 'Travel, errands aur light calls ke liye flexible time.' },
+      { start: 600, end: 680, label: 'Day Labh', range: '10:00 – 11:20 AM', level: 'good', title: 'Good Time · Work & Trade', advice: 'Business discussions aur productive kaam ke liye supportive window.' },
+      { start: 680, end: 760, label: 'Day Amrit', range: '11:20 AM – 12:40 PM', level: 'good', title: 'Best Time · Smooth Flow', advice: 'Important call, signing ya naya kaam shuru karne ke liye best slot.' },
+      { start: 760, end: 841, label: 'Day Kaal', range: '12:40 – 2:01 PM', level: 'avoid', title: 'Hold · Avoid New Risk', advice: 'Pending kaam niptayein; naya bada commitment agle green slot pe rakhein.' },
+      { start: 841, end: 921, label: 'Day Shubh', range: '2:01 – 3:21 PM', level: 'good', title: 'Good Time · Clear Head', advice: 'Family talks, study aur planning ke liye achha window.' },
+      { start: 921, end: 1002, label: 'Day Rog', range: '3:21 – 4:42 PM', level: 'avoid', title: 'Caution · Go Slow', advice: 'Arguments aur hasty decisions avoid karein.' },
+      { start: 1002, end: 1082, label: 'Rahu Kaal', range: '4:42 – 6:02 PM', level: 'avoid', title: 'Rahu Kaal · Hold Karo', advice: 'Nayi deal ya signing is slot mein avoid karna smart rahega.' }
     ];
 
     const SCENARIOS = [
-      { id: 'work', icon: 'briefcase', label: 'Call / Meeting' },
-      { id: 'money', icon: 'wallet', label: 'Paisa / Kharcha' },
-      { id: 'love', icon: 'heart', label: 'Love / Family' },
-      { id: 'start', icon: 'rocket', label: 'Naya Kaam' },
+      { id: 'work', icon: 'briefcase', label: 'Call & Meeting' },
+      { id: 'money', icon: 'wallet', label: 'Paisa & Deal' },
+      { id: 'love', icon: 'heart', label: 'Love & Family' },
+      { id: 'start', icon: 'compass', label: 'Naya Kaam' },
       { id: 'travel', icon: 'navigation', label: 'Travel' },
-      { id: 'mood', icon: 'smile', label: 'Rest / Mood' }
+      { id: 'mood', icon: 'moon', label: 'Rest & Mood' }
     ];
 
     let profile = null;
-    let livePanchang = { date: "2026-12-26", dateLabel: "Sat, 26 Dec", tithi: "Krishna Tritiya", nakshatra: "Pushya", rahuKaal: "9:59 – 11:19 AM", abhijit: "12:18 – 1:01 PM", moonSign: "Karka" };
-    let currentScenario = 'work';
-    let currentCustomText = '';
-    let stats = { checks: 0, helpful: 0, counts: {}, waitlist: false };
+    let livePanchang = {
+      date: '2026-12-27',
+      dateLabel: 'Sun, 27 Dec',
+      tithi: 'Krishna Chaturthi',
+      nakshatra: 'Ashlesha',
+      rahuKaal: '4:42 – 6:02 PM',
+      abhijit: '12:19 – 1:02 PM',
+      vaar: 'Ravivara (Sun)',
+      dishaShool: 'West'
+    };
+    let chatHistory = [];
+    let isTyping = false;
+    let waitlist = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -605,14 +585,12 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem('samaytalks_state_v1', JSON.stringify({ profile, stats }));
-      } catch (e) {}
+      try { localStorage.setItem('samaytalks_v2', JSON.stringify({ profile, waitlist })); } catch (e) {}
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem('samaytalks_state_v1');
+        const raw = localStorage.getItem('samaytalks_v2') || localStorage.getItem('samaysathi_state_v1');
         return raw ? JSON.parse(raw) : null;
       } catch (e) { return null; }
     }
@@ -638,7 +616,7 @@
         vibe = 'Supportive';
       } else if (rashi.name === 'Dhanu') {
         score = Math.max(58, score - 12);
-        vibe = 'Go Slow';
+        vibe = 'Steady';
         signalType = 'amber';
       }
 
@@ -667,12 +645,18 @@
       return `${h}:${String(m).padStart(2, '0')} ${ap}`;
     }
 
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
     function renderSlotBar() {
-      const total = Math.max(1, DAY_SLOTS[DAY_SLOTS.length - 1].end - DAY_SLOTS[0].start);
+      const first = DAY_SLOTS[0].start;
+      const last = DAY_SLOTS[DAY_SLOTS.length - 1].end;
+      const total = Math.max(1, last - first);
       $('slotBar').innerHTML = DAY_SLOTS.map((s) => {
         const w = ((s.end - s.start) / total) * 100;
-        const col = s.level === 'good' ? '#20C997' : s.level === 'avoid' ? '#FF6B7A' : '#FFC94A';
-        return `<button type="button" class="h-full rounded-sm transition-opacity hover:opacity-100 opacity-85" style="width:${w}%;background:${col}" data-mid="${Math.round((s.start + s.end) / 2)}" title="${s.label}"></button>`;
+        const col = s.level === 'good' ? '#2A9D70' : s.level === 'avoid' ? '#C9545E' : '#D9A136';
+        return `<button type="button" class="slot-chip h-full rounded-full opacity-85" style="width:${w}%;background:${col}" data-mid="${Math.round((s.start + s.end) / 2)}" title="${s.label}"></button>`;
       }).join('');
     }
 
@@ -680,130 +664,23 @@
       const mins = Number(val);
       $('sliderTimeLabel').textContent = formatMins(mins);
       const slot = DAY_SLOTS.find((s) => mins >= s.start && mins <= s.end) || DAY_SLOTS[0];
-      const box = $('slotDetailBox');
-      const title = $('slotStatusTitle');
-      const colorMap = {
-        good: ['bg-[#34d399]/10 border-[#96ECCB]', 'text-[#0F9D6F]'],
-        wait: ['bg-[#FFF7E0] border-2 border-[#FFE08A]', 'text-[#B47200]'],
-        avoid: ['bg-[#FFECEE] border-2 border-[#FFC2C8]', 'text-[#D63C4D]']
+      const styles = {
+        good: ['bg-[#ECF7F2] border-[#CFE9DC]', 'text-[#1E7A56]'],
+        wait: ['bg-[#FCF5E6] border-[#EEDBB1]', 'text-[#9E6700]'],
+        avoid: ['bg-[#FCEEEF] border-[#EBCAD0]', 'text-[#B43742]']
       };
-      box.className = `rounded-xl p-3 border transition-colors ${colorMap[slot.level][0]}`;
-      title.className = `text-[12px] font-semibold ${colorMap[slot.level][1]}`;
-      title.textContent = slot.title;
+      $('slotDetailBox').className = `rounded-2xl p-3.5 border transition-colors ${styles[slot.level][0]}`;
+      $('slotStatusTitle').className = `text-[13px] font-semibold ${styles[slot.level][1]}`;
+      $('slotStatusTitle').textContent = slot.title;
       $('slotRangeText').textContent = slot.range;
       $('slotAdviceText').textContent = slot.advice;
     }
 
-    function getVerdictData(scenarioId, customText) {
-      const isSlow = profile.signalType === 'amber';
-      const p = profile;
-      const baseLogic = `Aaj Moon Karka rashi aur Pushya Nakshatra (shaam 8:12 PM tak) mein hai. Aapki ${p.rashi.name} rashi (${p.nakshatra}) aur ${p.dasha} phase ke hisaab se Rahu Kaal 9:59–11:19 AM avoid karna aur Abhijit (12:18–1:01 PM) use karna best hai.`;
-
-      const map = {
-        work: {
-          status: isSlow ? 'wait' : 'go',
-          title: isSlow ? 'Aaj pitch ya deal thoda slow rakho.' : 'Client call & meeting ke liye green signal hai.',
-          simple: isSlow
-            ? 'Aaj naye promises dene se bacho. Preparation complete rakho aur final confirmation kal ke liye chhodo.'
-            : 'Aaj aapka focus strong hai — seedhi baat rakho aur important calls dopahar 12:18 PM ke baad schedule karo.',
-          best: '12:18 – 1:01 PM',
-          avoid: '9:59 – 11:19 AM',
-          tip: 'Call se pehle 3 bullet points likh lo. Short & clear tone aaj kaam banayega.',
-          tomorrow: 'Kal (Sunday) planning aur preparation ke liye relaxed din rahega; Monday morning pitch strong hogi.',
-          risk: 'Subah Rahu Kaal mein miscommunication ya hurried decision ka risk hai.',
-          upay: 'Kaam shuru karne se pehle 2 min desk saaf karke deep breath lo — mental clarity instantly badhti hai.',
-          logic: `Work/Karma check: ${baseLogic}`
-        },
-        money: {
-          status: 'wait',
-          title: 'Jaldi paisa lagane se aaj ruko.',
-          simple: 'Budget review aur comparison karne ke liye badhiya din hai, par impulsive kharcha ya risky bet aaj avoid karo.',
-          best: '3:21 – 4:41 PM',
-          avoid: '9:59 – 11:19 AM',
-          tip: 'Koi bhi bada payment karne se pehle 2 ghante ka pause lo.',
-          tomorrow: 'Kal bhi emotional shopping control mein rakhna; next week ka start planning ke liye better hai.',
-          risk: 'FOMO ya jaldbazi mein hidden terms miss hone ka chance hai.',
-          upay: 'Aaj kisi needy ko thoda khana ya chai pilana positive karma aur grounding deta hai.',
-          logic: `Vaidhriti Yoga (raat 12:22 AM tak) financial impulsiveness badhata hai. ${baseLogic}`
-        },
-        love: {
-          status: 'go',
-          title: 'Shaam ko calmly baat karne ka sahi waqt hai.',
-          simple: 'Ego side mein rakh ke listening mode mein jao — partner ya family ke saath warm conversations aaj heal hongi.',
-          best: '6:01 – 7:41 PM',
-          avoid: '9:59 – 11:19 AM',
-          tip: 'Baat start karne se pehle 1 honest appreciation line bolo — defense instantly kam hoga.',
-          tomorrow: 'Kal emotional sensitivity thodi upar reh sakti hai, isliye important talk aaj shaam hi settle karna achha hai.',
-          risk: 'Purane topics ko subah open karne se unnecessary argument ho sakta hai.',
-          upay: 'Conversation se pehle ek glass paani piyen aur voice tone slow rakhein.',
-          logic: `Moon apne hi ghar Karka mein hai, jo warmth aur care badhata hai. ${baseLogic}`
-        },
-        start: {
-          status: isSlow ? 'wait' : 'go',
-          title: isSlow ? 'Soft planning karo, launch kal par rakho.' : 'Chhota step aaj se start kar sakte ho.',
-          simple: 'Bada public announcement ke bajay aaj silent groundwork aur version-1 start karna sabse lucky rahega.',
-          best: '12:18 – 1:01 PM',
-          avoid: '9:59 – 11:19 AM',
-          tip: 'Perfection ka wait mat karo — aaj 20 minute ka concrete first step kaafi hai.',
-          tomorrow: 'Kal creative brainstorming ke liye light aur open energy rahegi.',
-          risk: 'Ek saath 3–4 cheezein start karne se energy split ho sakti hai.',
-          upay: 'Ek plain note mein sirf aaj ka 1 main goal likh kar shuru karo.',
-          logic: `Pushya Nakshatra steady beginning ko support karta hai. ${baseLogic}`
-        },
-        travel: {
-          status: 'wait',
-          title: 'Travel OK hai — bas 15 min buffer rakho.',
-          simple: 'Chhoti ya routine travel smooth rahegi, lekin East direction mein minor delays ho sakte hain.',
-          best: '8:38 – 9:59 AM',
-          avoid: '9:59 – 11:19 AM',
-          tip: 'Keys, tickets aur charger double-check karke niklo. Early departure stress bachayega.',
-          tomorrow: 'Kal movement ke liye thoda zyada flexible din rahega.',
-          risk: 'Last-minute rush se minor delay ya irritation ho sakta hai.',
-          upay: 'East side travel kar rahe ho toh nikalne se pehle thoda dahi (curd) le sakte ho.',
-          logic: `Shanivara Disha Shool East direction mein hai. ${baseLogic}`
-        },
-        mood: {
-          status: 'go',
-          title: 'Aaj mind light karne aur reset ka din hai.',
-          simple: 'Overload lene ki zaroorat nahi hai — slow pace, clean routine aur proper neend se battery recharge hogi.',
-          best: '3:21 – 4:41 PM',
-          avoid: '4:41 – 6:01 PM',
-          tip: 'Shaam 6 baje ke aas-paas 15 min bina phone ke walk karo.',
-          tomorrow: 'Kal rest aur family time aapko fresh Monday energy dega.',
-          risk: 'Overthinking aur late-night scrolling se restlessness badh sakti hai.',
-          upay: '2 minute slow breathing + raat ko 3 good things recall karke so jao.',
-          logic: `Moon in Karka emotional recharge mangta hai. ${baseLogic}`
-        }
-      };
-
-      const item = map[scenarioId] || map.work;
-      if (customText && customText.trim()) {
-        return {
-          ...item,
-          status: isSlow ? 'wait' : 'go',
-          title: `"${customText.trim()}" ke liye aaj ${isSlow ? 'steady pause' : 'smart step'} lo.`,
-          simple: isSlow
-            ? 'Aaj jaldbazi avoid karo — details double-check karke 12:18 PM ke baad decision lena better rahega.'
-            : 'Clear plan aur short conversation ke saath aage badho. Subah Rahu Kaal skip karke dopahar ka window pick karo.'
-        };
-      }
-      return item;
-    }
-
-    let chatHistory = [];
-    let isTyping = false;
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
     function renderScenarioButtons() {
       $('todayScenarioGrid').innerHTML = SCENARIOS.map((s) => `
-        <button type="button" class="today-scen scenario-btn rounded-xl p-3 flex items-center gap-2.5 text-left" data-id="${s.id}" data-label="${s.label}">
-          <div class="w-8 h-8 rounded-lg bg-[#F4EEFF] flex items-center justify-center shrink-0">
-            <i data-lucide="${s.icon}" class="w-4 h-4 text-[#6D4DF5]"></i>
-          </div>
-          <span class="text-[12.5px] font-medium text-[#231F3A] leading-tight">${s.label}</span>
+        <button type="button" class="today-scen scenario-tile flex items-center gap-3" data-label="${s.label}">
+          <i data-lucide="${s.icon}" class="w-4 h-4 text-[#C26E1A] shrink-0"></i>
+          <span class="text-[13px] font-medium text-[#1C1829] leading-tight">${s.label}</span>
         </button>`).join('');
     }
 
@@ -811,57 +688,37 @@
       const q = query.toLowerCase();
       const p = profile;
       const slow = p.signalType === 'amber';
-      const baseWhy = `Moon aaj Karka rashi aur Pushya Nakshatra (8:12 PM tak) mein hai. Aapki ${p.rashi.name} rashi (${p.nakshatra}) aur ${p.dasha} phase ke hisaab se Rahu Kaal 9:59–11:19 AM avoid karna aur 12:18–1:01 PM use karna best hai.`;
+      const baseWhy = `Aapki ${p.rashi.name} rashi (${p.nakshatra}) aur ${p.dasha} phase ke hisaab se Rahu Kaal ${livePanchang.rahuKaal} avoid karna aur Abhijit ${livePanchang.abhijit} use karna best hai.`;
 
-      if (q.includes('career') || q.includes('job') || q.includes('office') || q.includes('call') || q.includes('meeting') || q.includes('interview') || q.includes('business')) {
+      if (q.includes('career') || q.includes('job') || q.includes('call') || q.includes('meeting') || q.includes('work')) {
         return {
           text: slow
-            ? `${p.name}, aaj career ya client calls mein thoda steady pace rakho. Final commitments kal ke liye rakhna better hoga — best slot dopahar 12:18–1:01 PM hai.`
-            : `${p.name}, aaj kaam aur important meetings ke liye green signal hai! Seedhi aur clear baat rakho, aur main calls 12:18–1:01 PM ya 2:00–3:21 PM mein plan karo.`,
-          why: `Career & Karma: ${baseWhy}`
+            ? `${p.name}, aaj calls aur decisions mein steady pace rakho. Final commitments kal ke liye rakhna smarter hoga.`
+            : `${p.name}, aaj kaam aur important calls ke liye achha din hai. Main discussions ${livePanchang.abhijit} ke aas-paas rakho.`,
+          why: baseWhy
         };
       }
-      if (q.includes('paisa') || q.includes('money') || q.includes('kharcha') || q.includes('invest') || q.includes('buy') || q.includes('salary') || q.includes('deal') || q.includes('stock')) {
+      if (q.includes('paisa') || q.includes('money') || q.includes('deal') || q.includes('invest') || q.includes('kharcha')) {
         return {
-          text: `Aaj jaldi paisa lagane ya impulsive kharcha karne se bacho. Budget review aur options compare karne ke liye achha din hai — zaroori payment 3:21–4:41 PM mein karo.`,
-          why: `Finance: Vaidhriti Yoga (raat 12:22 AM tak) jaldbazi wale financial decisions mein caution dikhata hai. ${baseWhy}`
+          text: `Aaj impulsive kharcha ya jaldi investment avoid karo. Planning aur budget review ke liye achha time hai.`,
+          why: baseWhy
         };
       }
-      if (q.includes('love') || q.includes('shaadi') || q.includes('marriage') || q.includes('partner') || q.includes('family') || q.includes('crush') || q.includes('gf') || q.includes('bf') || q.includes('relationship')) {
+      if (q.includes('love') || q.includes('family') || q.includes('shaadi') || q.includes('partner')) {
         return {
-          text: `Shaam ka time dil ki baat calmly kehne ke liye best hai. Ego side mein rakh ke pehle suno — 6:01–7:41 PM warm conversations ko support karega.`,
-          why: `Relationships: Moon apne hi ghar Karka mein hone se emotional warmth badhta hai. ${baseWhy}`
+          text: `Shaam ko calmly baat karne se clarity milegi. Purane arguments kholne ke bajay listening mode rakho.`,
+          why: baseWhy
         };
       }
-      if (q.includes('travel') || q.includes('trip') || q.includes('drive') || q.includes('safar') || q.includes('flight')) {
+      if (q.includes('travel') || q.includes('trip') || q.includes('safar')) {
         return {
-          text: `Travel smooth rahega, bas schedule mein 15 minute buffer rakhna. Morning 8:38–9:59 AM achha window hai; East direction jao toh thoda dahi le kar niklo.`,
-          why: `Travel: Shanivara Disha Shool East mein hai aur Rahu Kaal 9:59–11:19 AM hai. ${baseWhy}`
-        };
-      }
-      if (q.includes('naya') || q.includes('start') || q.includes('launch') || q.includes('project')) {
-        return {
-          text: slow
-            ? `Aaj silent planning aur rough draft ready karo, bada launch kal rakhna zyada smooth rahega.`
-            : `Chhota concrete step aaj se start kar sakte ho! 12:18–1:01 PM mein first action lena sabse supportive rahega.`,
-          why: `New Beginnings: Pushya Nakshatra steady progress ko support karta hai. ${baseWhy}`
-        };
-      }
-      if (q.includes('mood') || q.includes('rest') || q.includes('stress') || q.includes('tension') || q.includes('health') || q.includes('sleep') || q.includes('neend')) {
-        return {
-          text: `Aaj overload mat lo — thoda slow pace aur shaam 6 baje ke aas-paas 15 min phone-free walk se mind kaafi light feel karega.`,
-          why: `Mind & Energy: Moon Karka mein emotional recharge maangta hai. ${baseWhy}`
-        };
-      }
-      if (q.includes('upay') || q.includes('remedy') || q.includes('lucky')) {
-        return {
-          text: `Aaj ka simple tip: ${p.rashi.color} ka touch use karo, Rahu Kaal (9:59–11:19 AM) mein naya risk mat lo, aur raat ko 3 achhi cheezein yaad karke so jao ✨`,
-          why: `Daily Harmony: ${baseWhy}`
+          text: `Travel manageable rahega — bas 15 min buffer rakho. Rahu Kaal (${livePanchang.rahuKaal}) mein start karna avoid karo.`,
+          why: `Disha Shool aaj ${livePanchang.dishaShool} mein hai. ${baseWhy}`
         };
       }
       return {
-        text: `${p.name}, is sawal ke liye aaj ka simple vibe hai: jaldbazi mat karo, facts aur apni gut feeling dono dekho. Best window 12:18–1:01 PM ya 3:21–4:41 PM rahega.`,
-        why: `General Guidance: ${baseWhy}`
+        text: `${p.name}, aaj jaldbazi nahi, clear step-by-step decisions best results denge. Best window ${livePanchang.abhijit} hai.`,
+        why: baseWhy
       };
     }
 
@@ -870,22 +727,22 @@
       if (!box) return;
       box.innerHTML = chatHistory.map((m, idx) => {
         if (m.role === 'user') {
-          return `<div class="flex justify-end fade-up">
-            <div class="max-w-[82%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-gradient-to-br from-[#8B6BFF] to-[#6D4DF5] text-white text-[13px] leading-relaxed shadow-sm">${escapeHtml(m.text)}</div>
+          return `<div class="flex justify-end rise">
+            <div class="max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 bg-[#2D2352] text-white text-[13.5px] leading-relaxed">${escapeHtml(m.text)}</div>
           </div>`;
         }
-        return `<div class="flex justify-start fade-up">
-          <div class="max-w-[88%] glass-card rounded-2xl rounded-tl-sm px-3.5 py-3 space-y-2">
-            <p class="text-[13px] text-[#231F3A] leading-relaxed">${escapeHtml(m.text)}</p>
-            <button type="button" class="msg-why text-[11px] font-semibold text-[#6D4DF5] hover:underline" data-idx="${idx}">Why? ▾</button>
-            <div id="why-${idx}" class="hidden rounded-xl bg-[#F6F1FF] border border-[#E6DCFB] p-2.5 text-[11.5px] text-[#554E75] leading-relaxed">${escapeHtml(m.why)}</div>
+        return `<div class="flex justify-start rise">
+          <div class="max-w-[88%] card px-4 py-3 space-y-2">
+            <p class="text-[13.5px] text-[#1C1829] leading-relaxed">${escapeHtml(m.text)}</p>
+            <button type="button" class="msg-why text-[11.5px] font-medium text-[#C26E1A]" data-idx="${idx}">Why?</button>
+            <div id="why-${idx}" class="hidden card-soft p-2.5 text-[12px] text-[#575166] leading-relaxed">${escapeHtml(m.why)}</div>
           </div>
         </div>`;
       }).join('');
 
       if (isTyping) {
         box.innerHTML += `<div class="flex justify-start">
-          <div class="glass-card rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+          <div class="card px-4 py-3 flex items-center gap-1.5">
             <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
           </div>
         </div>`;
@@ -895,25 +752,23 @@
 
     function seedChat() {
       if (!profile) return;
-      chatHistory = [
-        {
-          role: 'assistant',
-          text: `Namaste ${profile.name} ✨ Career, paisa, love, travel ya aaj ka koi bhi sawal seedha poochho — simple Hinglish mein jawab milega.`,
-          why: `Aaj Moon Karka rashi aur Pushya Nakshatra (8:12 PM tak) mein hai. Aapki ${profile.rashi.name} rashi aur ${profile.dasha} phase active hai.`
-        }
-      ];
+      chatHistory = [{
+        role: 'assistant',
+        text: `Namaste ${profile.name}. Career, paisa, family ya aaj ka koi bhi sawal seedha poochho.`,
+        why: `Aapki ${profile.rashi.name} rashi aur ${profile.dasha} phase ke saath aaj ka Panchang link hai.`
+      }];
       renderChat();
     }
 
     function sendQuestion(text) {
       const clean = text.trim();
       if (!clean || isTyping) return;
-      switchTab('Faisla');
+      switchTab('Chat');
       chatHistory.push({ role: 'user', text: clean });
       isTyping = true;
       renderChat();
-      const inp = $('chatInput');
-      if (inp) inp.value = '';
+      $('chatInput').value = '';
+
       (async () => {
         let reply = null;
         try {
@@ -933,33 +788,12 @@
       })();
     }
 
-    function renderVerdict() {
-      renderScenarioButtons();
-      if (!chatHistory.length) seedChat();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function trackCheck(scenarioId) {
-      stats.checks += 1;
-      const lbl = (SCENARIOS.find((s) => s.id === scenarioId) || {}).label || 'Custom';
-      stats.counts[lbl] = (stats.counts[lbl] || 0) + 1;
-      saveState();
-      renderStats();
-    }
-
-    function renderStats() {
-      if (stats.waitlist) {
-        $('btnWaitlist').textContent = 'List Mein Add Ho Gaye ✓';
-        $('btnWaitlist').disabled = true;
-        $('btnWaitlist').classList.add('opacity-70');
-      }
-    }
-
     function renderProfile() {
       if (!profile) return;
       const cityShort = profile.city.split(',')[0];
       $('headerTitle').textContent = `Namaste, ${profile.name}`;
-      $('headerSub').textContent = `${livePanchang.dateLabel || 'Today'} · ${RASHI_GLYPHS[profile.rashi.name] || '✦'} ${profile.rashi.name} · ${cityShort}`;
+      $('headerSub').textContent = `${livePanchang.dateLabel} · ${cityShort}`;
+      $('headerRashi').textContent = RASHI_GLYPHS[profile.rashi.name] || profile.rashi.name;
       $('dayScore').textContent = String(profile.score);
       $('luckyColor').textContent = profile.rashi.color;
       $('luckyNum').textContent = profile.rashi.nums;
@@ -967,34 +801,31 @@
 
       const pill = $('daySignalPill');
       if (profile.signalType === 'amber') {
-        pill.className = 'inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFF4D1] text-[#B47200] border border-[#FFD56B] mb-2';
-        pill.textContent = '● Aaj Steady Pace Rakho';
-        $('dayHeadline').textContent = 'Jaldi mein bade faisle mat lo — shant dimaag se jeet milegi.';
+        pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#9E6700] bg-[#FCF5E6] px-2.5 py-1 rounded-full';
+        pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#9E6700]"></span>Steady Pace';
+        $('dayHeadline').textContent = 'Jaldi mein bade faisle mat lo — shant dimaag se kaam hoga.';
       } else {
-        pill.className = 'inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E6FBF3] text-[#0F9D6F] border border-[#96ECCB] mb-2';
-        pill.textContent = '● Aaj Green Signal Hai';
+        pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E7A56] bg-[#ECF7F2] px-2.5 py-1 rounded-full';
+        pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#1E7A56]"></span>Supportive Day';
         $('dayHeadline').textContent = 'Soch-samajh ke kiye gaye kaam aaj aage badhenge.';
       }
 
       $('pName').textContent = profile.name;
       $('pMeta').textContent = `${profile.dob} · ${profile.noTime ? 'Moon Chart' : profile.tob} · ${cityShort}`;
-      $('pRashi').textContent = `${profile.rashi.name} (${profile.rashi.eng})`;
-      if ($('pRashiGlyph')) $('pRashiGlyph').textContent = RASHI_GLYPHS[profile.rashi.name] || '✦';
+      $('pRashiGlyph').textContent = RASHI_GLYPHS[profile.rashi.name] || 'कन्या';
+      $('pRashi').textContent = profile.rashi.name;
       $('pPhase').textContent = profile.rashi.phase;
-      $('pExtra').textContent = `${profile.lagna.name} Lagna · ${profile.nakshatra}`;
+      $('pExtra').textContent = `${profile.lagna.name} · ${profile.nakshatra}`;
       $('pModeBadge').textContent = profile.noTime ? 'Moon Chart' : 'Full Chart';
-      renderStats();
-      seedChat();
-      renderScenarioButtons();
-    }
 
-    function switchTab(name) {
-      ['Today', 'Faisla', 'Profile'].forEach((t) => {
-        $('tab' + t).classList.toggle('hidden', t !== name);
-      });
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === name);
-      });
+      if (waitlist) {
+        $('btnWaitlist').textContent = 'You’re on the list';
+        $('btnWaitlist').disabled = true;
+        $('btnWaitlist').classList.add('opacity-60');
+      }
+
+      renderScenarioButtons();
+      seedChat();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1006,8 +837,8 @@
         if (!data || !Array.isArray(data.slots) || !data.slots.length) return;
         livePanchang = { ...livePanchang, ...data };
         DAY_SLOTS = data.slots;
-        const sldr = $('timeSlider');
         const endMax = data.nextSunrise || (data.sunrise + 1440);
+        const sldr = $('timeSlider');
         if (sldr) {
           sldr.min = String(data.sunrise);
           sldr.max = String(endMax);
@@ -1018,19 +849,32 @@
           sldr.value = String(clamped);
           updateSliderUI(clamped);
         }
-        if ($('lblSunrise')) $('lblSunrise').textContent = data.sunriseLabel;
-        if ($('lblMidday')) $('lblMidday').textContent = data.sunsetLabel;
-        if ($('lblSunset')) $('lblSunset').textContent = data.sunriseLabel + ' (+1d)';
-        if ($('lblTithi')) $('lblTithi').textContent = data.tithi;
-        if ($('lblRahu')) $('lblRahu').textContent = data.rahuKaal;
-        if ($('lblAbhijit')) $('lblAbhijit').textContent = data.abhijit;
-        if ($('lblVaar') && data.vaar) $('lblVaar').textContent = data.vaar;
-        if ($('lblDisha') && data.dishaShool) $('lblDisha').textContent = data.dishaShool;
-        const cityShort = (city || 'Ahmedabad, Gujarat').split(',')[0];
-        $('headerSub').textContent = `${data.dateLabel} · ${cityShort}`;
-        $('dayPlainNote').textContent = `Rahu Kaal ${data.rahuKaal} mein thoda ruko. Best window aaj ${data.abhijit} hai.`;
+        $('lblSunrise').textContent = data.sunriseLabel;
+        $('lblMidday').textContent = data.sunsetLabel;
+        $('lblSunset').textContent = data.sunriseLabel + ' (+1d)';
+        $('lblTithi').textContent = data.tithi;
+        $('lblRahu').textContent = data.rahuKaal;
+        $('lblAbhijit').textContent = data.abhijit;
+        if (data.vaar) $('lblVaar').textContent = data.vaar;
+        if (data.dishaShool) $('lblDisha').textContent = data.dishaShool;
+        $('dayPlainNote').textContent = `Rahu Kaal ${data.rahuKaal} avoid karein. Important kaam ke liye ${data.abhijit} best hai.`;
+        $('headerSub').textContent = `${data.dateLabel} · ${(city || 'Ahmedabad').split(',')[0]}`;
         renderSlotBar();
       } catch (err) {}
+    }
+
+    function switchTab(name) {
+      ['Today', 'Chat', 'Profile'].forEach((t) => {
+        $('tab' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      if (name === 'Chat') {
+        const box = $('chatMessages');
+        box.scrollTop = box.scrollHeight;
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function enterApp(p) {
@@ -1038,15 +882,14 @@
       saveState();
       renderSlotBar();
       renderProfile();
-      fetchLivePanchang(p.city);
       updateSliderUI($('timeSlider').value);
+      fetchLivePanchang(p.city);
       $('viewOnboarding').classList.add('hidden');
       $('viewApp').classList.remove('hidden');
       switchTab('Today');
-      if (window.lucide) lucide.createIcons();
     }
 
-    // Event listeners
+    // Bindings
     $('chkNoTime').addEventListener('change', (e) => {
       $('inpTob').disabled = e.target.checked;
     });
@@ -1054,18 +897,13 @@
     $('onboardingForm').addEventListener('submit', (e) => {
       e.preventDefault();
       enterApp(computeProfile(
-        $('inpName').value,
-        $('inpDob').value,
-        $('inpTob').value,
-        $('chkNoTime').checked,
-        $('inpCity').value
+        $('inpName').value, $('inpDob').value, $('inpTob').value,
+        $('chkNoTime').checked, $('inpCity').value
       ));
-      showToast('SamayTalks ready hai!');
     });
 
     $('btnQuickDemo').addEventListener('click', () => {
       enterApp(computeProfile('Aarav', '1995-08-14', '09:35', false, 'Ahmedabad, Gujarat'));
-      showToast('Demo loaded ✨');
     });
 
     $('btnEditBirth').addEventListener('click', () => {
@@ -1081,7 +919,7 @@
       $('viewOnboarding').classList.remove('hidden');
     });
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    document.querySelectorAll('.nav-item').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
@@ -1095,14 +933,13 @@
 
     $('btnTogglePanchang').addEventListener('click', () => {
       const d = $('panchangDetails');
-      const open = d.classList.toggle('hidden');
-      $('panchangChevron').style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+      const hidden = d.classList.toggle('hidden');
+      $('panchangChevron').style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
     $('todayScenarioGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('.today-scen');
       if (!btn) return;
-      trackCheck(btn.dataset.id);
       sendQuestion(`Aaj ${btn.dataset.label} ke liye kaisa din hai?`);
     });
 
@@ -1119,17 +956,21 @@
     });
 
     $('btnWaitlist').addEventListener('click', () => {
-      stats.waitlist = true;
+      waitlist = true;
       saveState();
-      renderStats();
-      showToast('Early access list join ho gayi! ✨');
+      $('btnWaitlist').textContent = 'You’re on the list';
+      $('btnWaitlist').disabled = true;
+      $('btnWaitlist').classList.add('opacity-60');
+      showToast('Added to early access.');
     });
 
     window.addEventListener('load', () => {
-      if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
       const saved = loadState();
       if (saved && saved.profile && saved.profile.rashi) {
-        stats = saved.stats || stats;
+        waitlist = Boolean(saved.waitlist);
         enterApp(saved.profile);
       }
       if (window.lucide) lucide.createIcons();

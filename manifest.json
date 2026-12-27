@@ -1,10 +1,10 @@
 {
-  "name": "SamayTalks — Sahi Waqt Ka Saathi",
-  "short_name": "SamayTalks",
-  "description": "Simple, jargon-free daily Vedic timing and Hinglish astrology assistant.",
+  "name": "Samay Talks - Daily Astrology",
+  "short_name": "Samay Talks",
+  "description": "Simple, jargon-free daily astrology, Panchang and 24-hour Choghadiya in Hinglish.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFBF5",
-  "theme_color": "#7C5CFA",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
   "orientation": "portrait"
 }
